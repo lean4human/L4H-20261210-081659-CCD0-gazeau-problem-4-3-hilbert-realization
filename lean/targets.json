@@ -31,11 +31,11 @@
         "locator": "arXiv:2609.28511v1, §4, printed and PDF p. 5, Problem 4.3. The definitions of Q, P and D and the core convention appear on the same page, with the closed-operator question introduced in Remark 4.2.",
         "path": "README.md",
         "prior_credit": "Jean-Pierre Gazeau posed Problem 4.3. The cited fixed TrureTuring theorem rules out a closed extension of the full Schwartz action with any of the three adjoint properties, for every positive-definite complete complex Hilbert space structure on the fixed vector space.",
-        "revision": "312fa996dae3038cabea015e0b1d9a69fe6921df",
-        "sha256": "1b03f7cad6da67bf860e5c84411e9cb2fe11499351cf07ab8e0de85a4fca2c26"
+        "revision": "e7a76c7c80ada44df72d3b71491fb0eb3c074b6c",
+        "sha256": "01adec8a3e518e5caecedc750ca01ab565b10325854e716b3e32aea55895d541"
       },
       "state": "preparing",
-      "target_digest": "fc9c66430bfc186bff8a0b5930c35102d34c1818de3929a789e21bbbbe82c9bf"
+      "target_digest": "77b4df09b41c51e917c855baeadfc6f828a32d4a58edf1eaf5e5b2bc86748e10"
     }
   }
 }
