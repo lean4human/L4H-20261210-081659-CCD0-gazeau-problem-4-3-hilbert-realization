@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Either Schwartz component may be zero. A finite two-summand Hilbert direct sum has the displayed Cartesian product as its underlying vector space.",
+      "clause": "ambient-and-core",
+      "conclusion": "The realization concerns the entire fixed product. Both components of every pair in the Schwartz core enter the graph clause.",
+      "definitions": "The product of two copies of MeasureTheory.Lp at exponent 2 uses Lebesgue volume. GazeauCore is the product of two complex Schwartz spaces.",
+      "dependencies": "Mathlib supplies Lebesgue volume, the Lp space and SchwartzMap.toLpCLM. The ambient space is explicitly built from those objects.",
+      "hypotheses": "The classes are almost-everywhere classes. Both Schwartz components are sent into the corresponding L² spaces by toLpCLM.",
+      "nonvacuity": "The usual complex L² spaces contain the images of nonzero Schwartz functions and have their usual complete Hilbert structure.",
+      "quantifiers": "The real line and the two copies of the complex Lebesgue L² space are fixed before the existential choice of metric and operator.",
+      "scope_and_credit": "Gazeau fixes L²(R) ⊕ L²(R) in Problem 4.3 and specifies its Schwartz core in Proposition 4.1 and Remark 4.2 on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full action is defined for every Schwartz pair, including zero and pairs supported in a single component.",
+      "clause": "ordinary-block-action",
+      "conclusion": "The off-diagonal minus P turns minus i times differentiation into plus i in the first component. The block P retains minus i in the second.",
+      "definitions": "The first component adds i times the derivative of h to xf. The second adds minus i times the derivative of f to xh.",
+      "dependencies": "The target uses SchwartzMap.smulLeftCLM with Complex.ofReal and SchwartzMap.derivCLM, combined by complex scalar action and addition.",
+      "hypotheses": "The definition of gazeauExpression uses Schwartz multiplication by the real coordinate, regarded as complex, and its real-variable derivative.",
+      "nonvacuity": "The Schwartz space is preserved by coordinate multiplication and differentiation, so the expression yields a Schwartz pair at every input.",
+      "quantifiers": "The action is fixed for every ordered pair of complex Schwartz functions before any choice of Hilbert structure or extension.",
+      "scope_and_credit": "This is the ordinary block action of the matrix D defined by Gazeau on page 5. Proposition 4.1 uses interlaced matrix products for the separate factorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified equivalence can be discontinuous for the original L² topology. The norm and the inner product in the chosen H determine the topology used here.",
+      "clause": "hilbert-structure",
+      "conclusion": "Any such data give a complete positive complex Hilbert structure on V by pullback. A structure directly on V gives a witness to this part using the identity map.",
+      "definitions": "NormedAddCommGroup and InnerProductSpace provide a positive definite Hilbert norm, CompleteSpace supplies completeness, and LinearEquiv identifies all of V with H.",
+      "dependencies": "The dependent instance binders supply the chosen norm, inner product and completeness to the type of the partial linear map and its adjoint.",
+      "hypotheses": "Every candidate transports the whole fixed vector space by a complex-linear bijection. The choice of e is algebraic.",
+      "nonvacuity": "The ordinary product Hilbert structure and its identity linear equivalence instantiate the metric data independently of the operator requirements.",
+      "quantifiers": "The proposition existentially chooses H, its normed additive group, its complex inner product structure, its completeness, and an equivalence e from V.",
+      "scope_and_credit": "The frozen target makes the paper’s phrase natural Hilbert-space structure precise by considering every complete positive complex Hilbert metric on V.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source graph contains the zero pair and all nonzero Schwartz graph pairs. It is represented by the range itself before any graph closure is considered.",
+      "clause": "full-source-graph",
+      "conclusion": "The subset direction requires the full source graph to occur in the graph of T, allowing T to have further graph pairs on a larger domain.",
+      "definitions": "The source graph sends c to the embedding of c and the embedding of gazeauExpression c, followed in each coordinate by the same equivalence e.",
+      "dependencies": "GazeauEmbed and gazeauExpression define the two components of the range. Line 35 connects that range to the graph of the partially defined linear T.",
+      "hypotheses": "The equation for each c concerns the images of both endpoints, with the original core action computed before embedding into the two Lebesgue L² classes.",
+      "nonvacuity": "The graph range is populated by the zero pair and by pairs with a nonzero Schwartz input class, which survives under the injective equivalence.",
+      "quantifiers": "Set.range ranges over every c in GazeauCore, and subset inclusion in the target makes every transported input-output pair a requirement on T.",
+      "scope_and_credit": "The common invariant core in Remark 4.2 fixes the source action. The frozen proposition permits closed extensions that preserve that entire action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The transported Schwartz domain may fail to be dense for a particular metric. The conjunct explicitly requires density of the extension domain.",
+      "clause": "dense-closed-extension",
+      "conclusion": "The target asks for existence of a closed extension. A densely defined self-adjoint graph closure of the transported core action would satisfy this extension condition.",
+      "definitions": "The type H →ₗ.[ℂ] H describes a complex-linear operator on a linear subspace of H. T.IsClosed concerns its graph in H × H.",
+      "dependencies": "LinearPMap supplies the domain, graph and closed operator predicate. Dense is interpreted using the selected norm topology on H.",
+      "hypotheses": "Density is required for the actual domain of T with the topology on H. Closedness is imposed using that same topology.",
+      "nonvacuity": "For example, the everywhere-defined zero map has a dense domain and closed graph. The full source-graph inclusion makes the prescribed-action condition substantive.",
+      "quantifiers": "For the chosen H and e one existentially quantifies over T and conjoins graph containment, domain density, closedness, and the adjoint alternatives.",
+      "scope_and_credit": "Problem 4.3 and Remark 4.2 motivate the extension formulation. Its quantified closed-extension claim is a necessary condition for the essential self-adjoint alternative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Agreement merely on the Schwartz core would not supply equality of partial maps. The adjoint domain must agree with the full domain of T.",
+      "clause": "self-adjoint-or-skew-adjoint",
+      "conclusion": "The first branch enforces T* = T and the second T* = -T. Equality of the partial linear maps entails equality of domains and of values.",
+      "definitions": "The Hilbert-space adjoint is T.adjoint. The partial operator -T has the same domain as T and the negated values on that domain.",
+      "dependencies": "Mathlib LinearPMap gives the adjoint and additive inverse. Its partial-map equality records both the domain and the linear map on it.",
+      "hypotheses": "Both equalities are read under the chosen complex Hilbert structure and the target’s explicit dense-domain and closed-graph conjuncts.",
+      "nonvacuity": "Density makes the adjoint single-valued as a partial operator. The two equalities express substantive conditions on the whole domain.",
+      "quantifiers": "For the same dense, closed T with the full source graph, either equality of partial operators can satisfy the terminal disjunction.",
+      "scope_and_credit": "The paper’s self-adjoint and skew-adjoint alternatives motivate these two branches. The self-adjoint branch allows any closed extension of the full source graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If an intermediate lies outside the domain of the next operator, that side has no witness. The reverse implication also covers points that occur only on the other domain.",
+      "clause": "normality",
+      "conclusion": "The biconditional asserts equality of both composition graphs, which identifies their domains and the value at every point in that common domain.",
+      "definitions": "The left relation applies T first and then T*. The right relation applies T* first and then T. These are the maximal composition graphs.",
+      "dependencies": "The last branch uses the graphs and Hilbert-space adjoint from Mathlib LinearPMap. No auxiliary formula for an interlaced product enters this branch.",
+      "hypotheses": "The same closed densely defined T and its Hilbert-space adjoint supply both compositions. Every intermediate value is constrained by both graph memberships.",
+      "nonvacuity": "The equalities range over all input-output pairs, with graph membership imposing each genuine composite domain and value. Agreement on some common core alone would give less information.",
+      "quantifiers": "The last branch quantifies over every input x and output z in H. Each composition has its own existential intermediate y in H.",
+      "scope_and_credit": "The normality branch formalizes the third alternative of Gazeau’s Problem 4.3. Problem 4.4 asks about a separate closed interlaced factorization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d98754deec9ac7910177a8c499aca4d70719e2af3f5b13a664e4fb2597da84c",
+  "repository": "lean4human/L4H-20261210-081659-CCD0-gazeau-problem-4-3-hilbert-realization",
+  "reviewer_operation": "site-review-8_9DyNmadF5KUvMyRK5hM4jIKvTKtNGwQCR0pSgBl3o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README preserves the space and ordinary block action specified in §4 of arXiv:2609.28511v1. Its definitions, full source graph, metric data, closed densely defined extension and three adjoint conditions are all anchored in the Lean target. Remark 4.2 and Problem 4.3 supply the closed-operator context. The existential extension formulation includes every possible self-adjoint graph closure and explicitly covers the closed skew-adjoint and normal alternatives. The separate interlaced factorization in Problem 4.4 has its own source coordinate. Gazeau is credited for the question and the fixed TrureTuring declaration for the disproof.",
+  "source_digest": "1b03f7cad6da67bf860e5c84411e9cb2fe11499351cf07ab8e0de85a4fca2c26",
+  "target_id": "proposition"
+}
