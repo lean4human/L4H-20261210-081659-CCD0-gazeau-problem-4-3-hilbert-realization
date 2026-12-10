@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081659-CCD0-gazeau-problem-4-3-hilbert-realization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $V=L^2(\\mathbb R;\\mathbb C)\\oplus L^2(\\mathbb R;\\mathbb C)$, using Lebesgue measure and almost-everywhere equivalence classes. On the full complex Schwartz core $\\mathcal S(\\mathbb R;\\mathbb C)\\oplus\\mathcal S(\\mathbb R;\\mathbb C)$, take the ordinary block action of Gazeau’s $D=\\begin{pmatrix}Q&-P\\\\ P&Q\\end{pmatrix}$, where $Qf=xf$ and $Pf=-if'$. Its action is\n$$\nD_0(f,h)=(xf+ih',\\,-if'+xh).\n$$\nDoes there exist a positive-definite complex Hilbert space structure on the whole vector space $V$ and a closed densely defined complex-linear operator $T$ extending this entire action such that $T$ is self-adjoint, skew-adjoint, or normal?\n\nProblem 4.3 asks about essential self-adjointness, skew-adjointness, or normality for a natural Hilbert space structure. The target asks for the closed extension described above. A self-adjoint graph closure of $D_0$ would be such an extension.",
+          "title": "Gazeau’s Problem 4.3 on Hilbert-space realizations of the oscillator block operator",
+          "value": "The question asks whether the ordinary block action from the harmonic oscillator factorisation has an adjoint-compatible closed realization for any Hilbert norm on the underlying vector space."
+        },
+        "zh": {
+          "statement": "设 $V=L^2(\\mathbb R;\\mathbb C)\\oplus L^2(\\mathbb R;\\mathbb C)$，其中 $L^2$ 按勒贝格测度定义，元素是几乎处处相等的等价类。在整个复 Schwartz 核心 $\\mathcal S(\\mathbb R;\\mathbb C)\\oplus\\mathcal S(\\mathbb R;\\mathbb C)$ 上，取 Gazeau 的分块算符 $D=\\begin{pmatrix}Q&-P\\\\ P&Q\\end{pmatrix}$ 的通常作用，其中 $Qf=xf$、$Pf=-if'$。\n$$\nD_0(f,h)=(xf+ih',\\,-if'+xh).\n$$\n能否在整个向量空间 $V$ 上赋予一个正定的复希尔伯特空间结构，使这一作用有一个稠密定义的闭复线性扩张 $T$，且 $T$ 是自伴、斜自伴或正规算符？\n\n原文问题 4.3 询问在自然的希尔伯特空间结构下，算符是否本质自伴、斜自伴或正规。这里将目标表述为上述闭扩张的存在性。若 $D_0$ 的图闭包给出自伴算符，它便是这样的闭扩张。",
+          "title": "谐振子分块算符的希尔伯特空间实现（Gazeau 问题 4.3）",
+          "value": "这一问题考察谐振子分解中的通常分块作用，能否在底层向量空间的某个希尔伯特范数下实现为自伴、斜自伴或正规的闭算符。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Pierre Gazeau"
+        ],
+        "locator": "arXiv:2609.28511v1, §4, printed and PDF p. 5, Problem 4.3. The definitions of Q, P and D and the core convention appear on the same page, with the closed-operator question introduced in Remark 4.2.",
+        "path": "README.md",
+        "prior_credit": "Jean-Pierre Gazeau posed Problem 4.3. The cited fixed TrureTuring theorem rules out a closed extension of the full Schwartz action with any of the three adjoint properties, for every positive-definite complete complex Hilbert space structure on the fixed vector space.",
+        "revision": "312fa996dae3038cabea015e0b1d9a69fe6921df",
+        "sha256": "1b03f7cad6da67bf860e5c84411e9cb2fe11499351cf07ab8e0de85a4fca2c26"
+      },
+      "state": "preparing",
+      "target_digest": "fc9c66430bfc186bff8a0b5930c35102d34c1818de3929a789e21bbbbe82c9bf"
+    }
+  }
 }
