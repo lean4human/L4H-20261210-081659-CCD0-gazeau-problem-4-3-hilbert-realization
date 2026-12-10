@@ -24,6 +24,30 @@
           "value": "这一问题考察谐振子分解中的通常分块作用，能否在底层向量空间的某个希尔伯特范数下实现为自伴、斜自伴或正规的闭算符。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph contains the zero pair and also the pairs with exactly one nonzero Schwartz component. Equality of the two composition graphs enforces domain equality even where one side has no admissible intermediate value.",
+        "correspondence": {
+          "conclusion": "The proposition asserts existence of a complex-linear partial operator extending each graph pair, closed and densely defined, and self-adjoint, skew-adjoint or normal.",
+          "correspondence": "The signs in gazeauExpression follow the Q, -P, P, Q matrix entries. The adjoint equalities compare partial maps, and the last biconditional compares the two maximal composition graphs.",
+          "definitions": "The target uses the usual complex Lebesgue L² direct sum, the full complex Schwartz pair, coordinate multiplication and real differentiation, and the transported graph of the resulting ordinary block action.",
+          "hypotheses": "A candidate uses a complete positive complex Hilbert norm on the whole fixed vector space, encoded by an algebraic complex-linear equivalence to H. The closed extension is required to have dense domain in H.",
+          "reviewer": "site-review-8_9DyNmadF5KUvMyRK5hM4jIKvTKtNGwQCR0pSgBl3o",
+          "scope": "The target asks for one witness among all complete positive complex Hilbert structures and qualifying closed extensions. A self-adjoint graph closure would meet the resulting necessary condition for essential self-adjointness. Problem 4.4 separately asks about closed interlaced factorization.",
+          "source_statement": "Problem 4.3 appears on printed and PDF page 5 of arXiv:2609.28511v1. The start of §4 defines Q, P and both block matrices. Proposition 4.1 and Remark 4.2 identify the common Schwartz core."
+        },
+        "dependencies": "The target uses the three pinned Mathlib imports listed in Target.lean for Schwartz calculus and L² embedding, real-variable complex calculus, and Hilbert adjoints of partial linear maps. The separate solution cites the fixed TrureTuring theorem.",
+        "domains": "The full Schwartz source embeds into both Lebesgue L² summands. The domain of the extension is a dense subspace of H, and each normality composition requires membership in both successive operator domains.",
+        "evidence": {
+          "audit_sha256": "7b47863a712583499b1cb4b3c629f51a3d73fafa89ac9bd0819073ca3f89ead3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d98754deec9ac7910177a8c499aca4d70719e2af3f5b13a664e4fb2597da84c"
+        },
+        "nonvacuity": "The ordinary L² product supplies a complete positive Hilbert metric and the Schwartz source has nonzero images. Compatibility of the prescribed action with an adjoint alternative is the mathematical question.",
+        "preparer": "site-publication-312fa996dae3038cabea015e0b1d9a69fe6921df",
+        "reviewer": "site-review-8_9DyNmadF5KUvMyRK5hM4jIKvTKtNGwQCR0pSgBl3o",
+        "source_sha256": "1b03f7cad6da67bf860e5c84411e9cb2fe11499351cf07ab8e0de85a4fca2c26",
+        "target_digest": "fc9c66430bfc186bff8a0b5930c35102d34c1818de3929a789e21bbbbe82c9bf"
+      },
       "source": {
         "authors": [
           "Jean-Pierre Gazeau"
@@ -34,7 +58,7 @@
         "revision": "312fa996dae3038cabea015e0b1d9a69fe6921df",
         "sha256": "1b03f7cad6da67bf860e5c84411e9cb2fe11499351cf07ab8e0de85a4fca2c26"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fc9c66430bfc186bff8a0b5930c35102d34c1818de3929a789e21bbbbe82c9bf"
     }
   }
