@@ -6,7 +6,7 @@ open MeasureTheory SchwartzMap
 
 universe u
 
-abbrev GazeauL2 := MeasureTheory.Lp ℂ 2 (volume : MeasureTheory.Measure ℝ)
+noncomputable abbrev GazeauL2 := MeasureTheory.Lp ℂ 2 (volume : MeasureTheory.Measure ℝ)
 abbrev GazeauSpace := GazeauL2 × GazeauL2
 abbrev GazeauCore := 𝓢(ℝ, ℂ) × 𝓢(ℝ, ℂ)
 
