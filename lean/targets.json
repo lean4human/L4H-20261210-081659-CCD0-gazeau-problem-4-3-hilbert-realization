@@ -24,6 +24,30 @@
           "value": "这一问题考察谐振子分解中的通常分块作用，能否在底层向量空间的某个希尔伯特范数下实现为自伴、斜自伴或正规的闭算符。"
         }
       },
+      "review": {
+        "boundary_cases": "Graph inclusion covers zero and all pairs with either component zero. Closedness and density are checked in the transported topology, and the adjoint comparisons include domains.",
+        "correspondence": {
+          "conclusion": "The target asserts the existence of an extension that is self-adjoint, skew-adjoint, or normal. Both adjoint identities and the graph formulation of normality include equality of the respective domains and actions.",
+          "correspondence": "A positive answer to the source would yield a witness to the frozen target. Essential self-adjointness gives a self-adjoint graph closure. A skew-adjoint or normal realization gives a closed densely defined extension. The broader test makes the negative answer apply to each original alternative.",
+          "definitions": "The target specifies the two spaces of square-integrable classes, the two Schwartz components, the ordinary block action and its graph transported under a complex linear equivalence.",
+          "hypotheses": "A complete positive complex Hilbert structure is selected on the fixed vector space through a linear equivalence. The same closed densely defined operator must contain the entire transported Schwartz graph.",
+          "reviewer": "site-review-Nako0nA9HIbwo7Rc0f_K5FTWzptRFdjwqtu_H5VDDbM",
+          "scope": "The question concerns the ordinary block operator on the direct sum of function spaces. Gazeau separately asks in Problem Four point Four about a closed-operator identity for the interlaced product.",
+          "source_statement": "Section Four of Jean-Pierre Gazeau’s first preprint version defines the position and momentum operators and the block matrix. Problem Four point Three asks about essential self-adjointness, skew-adjointness, or normality on a natural Hilbert structure on the fixed direct sum."
+        },
+        "dependencies": "The target uses Mathlib for Schwartz operations, square-integrable classes and partial linear maps with their Hilbert adjoints. The subsequent proof cites the fixed Trureturing declaration.",
+        "domains": "Position and momentum initially act on each entire complex Schwartz component. The candidate extension can have a larger dense domain. Normality uses the maximal domains of both adjoint compositions.",
+        "evidence": {
+          "audit_sha256": "8e95408fb9620705670f6d98141298c88b37578d3d5276f616f258cb3a219498",
+          "owner_pull_request": 2,
+          "proposal_sha256": "4d43d2e038daab204fdf7334faeaa05ca5f41133c82ca72882f5c1d098fa44cd"
+        },
+        "nonvacuity": "The usual complete Hilbert metric on the fixed direct sum supplies a candidate metric, and its full Schwartz graph has nonzero input pairs. Existence of the closed extension remains the mathematical obligation.",
+        "preparer": "site-publication-e7a76c7c80ada44df72d3b71491fb0eb3c074b6c",
+        "reviewer": "site-review-Nako0nA9HIbwo7Rc0f_K5FTWzptRFdjwqtu_H5VDDbM",
+        "source_sha256": "01adec8a3e518e5caecedc750ca01ab565b10325854e716b3e32aea55895d541",
+        "target_digest": "77b4df09b41c51e917c855baeadfc6f828a32d4a58edf1eaf5e5b2bc86748e10"
+      },
       "source": {
         "authors": [
           "Jean-Pierre Gazeau"
@@ -34,7 +58,7 @@
         "revision": "e7a76c7c80ada44df72d3b71491fb0eb3c074b6c",
         "sha256": "01adec8a3e518e5caecedc750ca01ab565b10325854e716b3e32aea55895d541"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "77b4df09b41c51e917c855baeadfc6f828a32d4a58edf1eaf5e5b2bc86748e10"
     }
   }

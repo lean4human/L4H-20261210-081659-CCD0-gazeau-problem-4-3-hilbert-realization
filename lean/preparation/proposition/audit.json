@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Almost-everywhere changes of a representative preserve its class, and zero functions represent the zero vector.",
+      "clause": "fixed_space",
+      "conclusion": "The proposed transport has the entire product of these two fixed spaces as its source.",
+      "definitions": "Each component consists of square-integrable complex functions on the real line modulo Lebesgue almost-everywhere equality.",
+      "dependencies": "Mathlib provides the Lebesgue volume measure, the space of square-integrable classes, and the componentwise Schwartz embedding.",
+      "hypotheses": "The functions are complex-valued and the underlying measure is real Lebesgue measure in both components.",
+      "nonvacuity": "The fixed space contains the classes of Schwartz functions and supports its usual positive complete complex Hilbert structure.",
+      "quantifiers": "The problem fixes the whole two-component vector space before quantifying over candidate Hilbert structures and operators.",
+      "scope_and_credit": "This is the direct sum named in Gazeau’s Problem Four point Three. The product represents a direct sum of two summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block action also applies when either component is zero and uses the original off-diagonal signs in those cases.",
+      "clause": "full_core_block_action",
+      "conclusion": "The first component adds positive imaginary differentiation of the second entry. The second adds negative imaginary differentiation of the first.",
+      "definitions": "Position is multiplication by the real coordinate and momentum is minus the imaginary unit times differentiation.",
+      "dependencies": "The Mathlib Schwartz operations implement coordinate multiplication and differentiation as complex-linear endomorphisms.",
+      "hypotheses": "Coordinate multiplication and differentiation preserve the Schwartz space, so each expression component lies in the same core.",
+      "nonvacuity": "The full core contains pairs with a nonzero Schwartz function in either position, so each off-diagonal term has a specified action.",
+      "quantifiers": "Both components range over all complex Schwartz functions on the real line, with no finite-dimensional restriction.",
+      "scope_and_credit": "Gazeau defines this matrix in Section Four. The question concerns its ordinary action on pairs of functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The usual Hilbert structure is included, and the transport can also encode another complete positive Hilbert norm.",
+      "clause": "hilbert_transport",
+      "conclusion": "The same chosen structure governs the operator domain, graph topology and Hilbert adjoint.",
+      "definitions": "The algebraic complex-linear equivalence transfers the positive complete Hilbert structure from the chosen carrier to the fixed vector space.",
+      "dependencies": "Lean records the normed additive group, inner product space and completeness as separate witnesses with local instances.",
+      "hypotheses": "The inner product is compatible with the chosen norm and the resulting normed space is complete.",
+      "nonvacuity": "The direct sum with its usual Hilbert norm gives a carrier and algebraic equivalence before any extension conditions are imposed.",
+      "quantifiers": "The target existentially chooses a carrier, a norm and compatible complex inner product, completeness and a linear equivalence.",
+      "scope_and_credit": "Gazeau asks for a natural structure. Allowing any complete positive complex structure gives an obstruction to every natural choice of this kind.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero pair and pairs supported in either summand also lie in the source graph and must be preserved.",
+      "clause": "graph_extension",
+      "conclusion": "Every transported input belongs to the operator domain and the operator sends it to the transported block value.",
+      "definitions": "The input is the transported pair of function classes and the output is the transported pair of classes after the block action.",
+      "dependencies": "Lean forms the range of the input-output map and uses inclusion into the graph of the partial linear map.",
+      "hypotheses": "Each input and output is formed using the full complex Schwartz core and its canonical map to the fixed vector space.",
+      "nonvacuity": "The source graph contains the transported nonzero Schwartz pairs as inputs as well as the zero input.",
+      "quantifiers": "Graph containment requires the input and output pair for every Schwartz pair under the same equivalence.",
+      "scope_and_credit": "Remark Four point Two supplies the common invariant core. Graph inclusion records the full action of Gazeau’s operator on that core.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain may be proper. Domain density is required directly even when the chosen transported core has no prior density assumption.",
+      "clause": "closed_dense_operator",
+      "conclusion": "A witness consists of a closed densely defined operator extending the transported action on the whole core.",
+      "definitions": "A complex partial linear map specifies a complex submodule as domain and a linear action on that domain.",
+      "dependencies": "Mathlib supplies the partial linear map domain, its graph, density and the closed-operator predicate.",
+      "hypotheses": "Domain density and closedness of the graph both use the topology of the chosen complete Hilbert space.",
+      "nonvacuity": "The graph inclusion alone allows larger domains. Density and closedness add substantive conditions to the candidate.",
+      "quantifiers": "One operator with one domain must simultaneously extend the full action, be closed, have dense domain and meet an adjoint alternative.",
+      "scope_and_credit": "Remark Four point Two motivates passage to closed operators. The frozen statement adopts existence of an extension as its explicit test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincidence on only the common Schwartz core would leave open the equality of the full operator domains.",
+      "clause": "adjoint_equalities",
+      "conclusion": "Equality with the operator or its negative matches the self-adjoint or skew-adjoint alternative, including domain equality.",
+      "definitions": "The Hilbert adjoint is itself represented as a partial linear map. Negation retains the domain and changes the sign of the action.",
+      "dependencies": "Mathlib supplies the Hilbert adjoint and equality and negation of partial linear maps.",
+      "hypotheses": "Domain density is included in the enclosing conjunction, and the adjoint uses the chosen inner product.",
+      "nonvacuity": "The equalities assert properties of a full extension and therefore impose conditions beyond agreeing with the given Schwartz action.",
+      "quantifiers": "The two equalities refer to the same densely defined closed candidate operator under the chosen Hilbert structure.",
+      "scope_and_credit": "These two alternatives come from Gazeau’s Problem Four point Three. The scope clause accounts for the essential self-adjointness wording.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inputs where one composition is undefined are included in the equivalence. In particular, unilateral domain membership would violate it.",
+      "clause": "normality",
+      "conclusion": "The biconditional identifies the graphs and hence the domains and actions of both maximal compositions.",
+      "definitions": "The first relation composes the operator followed by its adjoint. The reverse relation composes the adjoint followed by the operator.",
+      "dependencies": "The Lean formula uses two partial linear map graphs and ordinary existential composition of relations.",
+      "hypotheses": "Each graph membership forces the corresponding domain condition at that step, so the compositions use their maximal domains.",
+      "nonvacuity": "The composed relations both contain the zero pair, and the equivalence constrains their behavior on arbitrary inputs as well.",
+      "quantifiers": "For every input and output, each side independently quantifies over an intermediate vector in its own composition order.",
+      "scope_and_credit": "This is the normality alternative in Gazeau’s Problem Four point Three for the closed densely defined realization under consideration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph closure could fail to exist as an operator in an arbitrary chosen topology. The existential formulation still tests any closed extension.",
+      "clause": "scope_of_refutation",
+      "conclusion": "The negation of the weaker existence target excludes a self-adjoint graph closure and excludes skew-adjoint and normal realizations.",
+      "definitions": "Essential self-adjointness supplies a self-adjoint graph closure of the initial operator. This closure is a candidate extension.",
+      "dependencies": "The source correspondence uses the ordinary Hilbert adjoint and graph closure. The separately cited fixed theorem supplies the disproof.",
+      "hypotheses": "The initial action is the original block action on the entire common Schwartz core in the fixed direct sum of square-integrable spaces.",
+      "nonvacuity": "Any positive realization as sought in the original question would produce one of the witnesses admitted by the frozen Lean statement.",
+      "quantifiers": "The positive target asks for some complete positive complex Hilbert structure and some extension satisfying one of the three alternatives.",
+      "scope_and_credit": "Jean-Pierre Gazeau poses the three alternatives together. Problem Four point Four concerns a separately stated closed interlaced factorisation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d43d2e038daab204fdf7334faeaa05ca5f41133c82ca72882f5c1d098fa44cd",
+  "repository": "lean4human/L4H-20261210-081659-CCD0-gazeau-problem-4-3-hilbert-realization",
+  "reviewer_operation": "site-review-Nako0nA9HIbwo7Rc0f_K5FTWzptRFdjwqtu_H5VDDbM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page five of Jean-Pierre Gazeau’s first preprint version gives the fixed direct sum, position and momentum, the block signs and the full common Schwartz core. The target carries that entire ordinary block action to a complete positive complex Hilbert space and asks for a closed densely defined extension with one of the three named adjoint properties on the relevant full domains. The original qualifier about a natural structure is covered by allowing every such Hilbert structure. The self-adjoint graph closure of an essentially self-adjoint action would satisfy the extension condition. The target is a weaker existence statement whose negation answers the original question in full. The companion question about a closed interlaced identity has its own source coordinate in Problem Four point Four.",
+  "source_digest": "01adec8a3e518e5caecedc750ca01ab565b10325854e716b3e32aea55895d541",
+  "target_id": "proposition"
+}
