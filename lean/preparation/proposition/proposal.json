@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V=L^2(\\mathbb R;\\mathbb C)\\oplus L^2(\\mathbb R;\\mathbb C)$, using Lebesgue measure and almost-everywhere equivalence classes.",
+      "id": "fixed_space",
+      "lean_fragment": "noncomputable abbrev GazeauL2 := MeasureTheory.Lp ℂ 2 (volume : MeasureTheory.Measure ℝ)\nabbrev GazeauSpace := GazeauL2 × GazeauL2\nabbrev GazeauCore := 𝓢(ℝ, ℂ) × 𝓢(ℝ, ℂ)\n\nnoncomputable def gazeauEmbed (c : GazeauCore) : GazeauSpace :=\n  (SchwartzMap.toLpCLM ℂ ℂ 2 volume c.1,\n   SchwartzMap.toLpCLM ℂ ℂ 2 volume c.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the full complex Schwartz core $\\mathcal S(\\mathbb R;\\mathbb C)\\oplus\\mathcal S(\\mathbb R;\\mathbb C)$, take the ordinary block action of Gazeau’s $D=\\begin{pmatrix}Q&-P\\\\ P&Q\\end{pmatrix}$, where $Qf=xf$ and $Pf=-if'$. Its action is\n$$\nD_0(f,h)=(xf+ih',\\,-if'+xh).\n$$",
+      "id": "full_core_block_action",
+      "lean_fragment": "abbrev GazeauCore := 𝓢(ℝ, ℂ) × 𝓢(ℝ, ℂ)\n\nnoncomputable def gazeauEmbed (c : GazeauCore) : GazeauSpace :=\n  (SchwartzMap.toLpCLM ℂ ℂ 2 volume c.1,\n   SchwartzMap.toLpCLM ℂ ℂ 2 volume c.2)\n\nnoncomputable def gazeauExpression (c : GazeauCore) : GazeauCore :=\n  (SchwartzMap.smulLeftCLM ℂ Complex.ofReal c.1 +\n     Complex.I • SchwartzMap.derivCLM ℂ ℂ c.2,\n   (-Complex.I) • SchwartzMap.derivCLM ℂ ℂ c.1 +\n     SchwartzMap.smulLeftCLM ℂ Complex.ofReal c.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A candidate Hilbert structure is represented by a complete complex Hilbert space $H$ and an arbitrary algebraic complex-linear isomorphism $e:V\\to H$.",
+      "id": "hilbert_transport",
+      "lean_fragment": "  ∃ (H : Type u) (norm : NormedAddCommGroup H),\n    letI := norm\n    ∃ innerProduct : InnerProductSpace ℂ H,\n      letI := innerProduct\n      ∃ complete : CompleteSpace H,\n        letI := complete\n        ∃ (e : GazeauSpace ≃ₗ[ℂ] H) (T : H →ₗ.[ℂ] H),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\iota$ sends a pair of Schwartz functions to its two $L^2$ classes, the graph of $T$ contains $(e(\\iota c),e(\\iota D_0c))$ for every Schwartz pair $c$.",
+      "id": "graph_extension",
+      "lean_fragment": "noncomputable def gazeauSourceGraph {H : Type*} [AddCommGroup H] [Module ℂ H]\n    (e : GazeauSpace ≃ₗ[ℂ] H) : Set (H × H) :=\n  Set.range (fun c : GazeauCore => (e (gazeauEmbed c), e (gazeauEmbed (gazeauExpression c))))\n\ndef wishpool_target_prop : Prop :=\n  ∃ (H : Type u) (norm : NormedAddCommGroup H),\n    letI := norm\n    ∃ innerProduct : InnerProductSpace ℂ H,\n      letI := innerProduct\n      ∃ complete : CompleteSpace H,\n        letI := complete\n        ∃ (e : GazeauSpace ≃ₗ[ℂ] H) (T : H →ₗ.[ℂ] H),\n          gazeauSourceGraph e ⊆ (T.graph : Set (H × H)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive-definite complex Hilbert space structure on the whole vector space $V$ and a closed densely defined complex-linear operator $T$ extending this entire action such that $T$ is self-adjoint, skew-adjoint, or normal?",
+      "id": "closed_dense_operator",
+      "lean_fragment": "        ∃ (e : GazeauSpace ≃ₗ[ℂ] H) (T : H →ₗ.[ℂ] H),\n          gazeauSourceGraph e ⊆ (T.graph : Set (H × H)) ∧\n          Dense (T.domain : Set H) ∧ T.IsClosed ∧\n          (T.adjoint = T ∨ T.adjoint = -T ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjoint is the Hilbert-space adjoint. The self-adjoint and skew-adjoint identities $T^*=T$ and $T^*=-T$ include equality of domains.",
+      "id": "adjoint_equalities",
+      "lean_fragment": "          Dense (T.domain : Set H) ∧ T.IsClosed ∧\n          (T.adjoint = T ∨ T.adjoint = -T ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Normality means $T^*T=TT^*$ as operators on their respective maximal composition domains, so equality includes both the domains and the actions.",
+      "id": "normality",
+      "lean_fragment": "            ∀ x z : H,\n              (∃ y : H, (x, y) ∈ T.graph ∧ (y, z) ∈ T.adjoint.graph) ↔\n              (∃ y : H, (x, y) ∈ T.adjoint.graph ∧ (y, z) ∈ T.graph))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Problem 4.3 asks about essential self-adjointness, skew-adjointness, or normality for a natural Hilbert space structure. The target asks for the closed extension described above. A self-adjoint graph closure of $D_0$ would be such an extension.",
+      "id": "scope_of_refutation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (H : Type u) (norm : NormedAddCommGroup H),\n    letI := norm\n    ∃ innerProduct : InnerProductSpace ℂ H,\n      letI := innerProduct\n      ∃ complete : CompleteSpace H,\n        letI := complete\n        ∃ (e : GazeauSpace ≃ₗ[ℂ] H) (T : H →ₗ.[ℂ] H),\n          gazeauSourceGraph e ⊆ (T.graph : Set (H × H)) ∧\n          Dense (T.domain : Set H) ∧ T.IsClosed ∧\n          (T.adjoint = T ∨ T.adjoint = -T ∨\n            ∀ x z : H,\n              (∃ y : H, (x, y) ∈ T.graph ∧ (y, z) ∈ T.adjoint.graph) ↔\n              (∃ y : H, (x, y) ∈ T.adjoint.graph ∧ (y, z) ∈ T.graph))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e7a76c7c80ada44df72d3b71491fb0eb3c074b6c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a closed densely defined realization of the entire Schwartz action under any complete positive complex Hilbert structure on the fixed underlying space. Excluding every such realization answers all three alternatives in the source question.",
+      "credit": "Jean-Pierre Gazeau posed Problem Four point Three in his paper on bi-oriented interlaced matrix multiplication. The cited Trureturing theorem supplies the subsequent formal disproof.",
+      "motivation": "The oscillator factorisation raises the question of whether its ordinary block operator has a closed self-adjoint, skew-adjoint, or normal realization in a Hilbert space.",
+      "statement": "Let $V=L^2(\\mathbb R;\\mathbb C)\\oplus L^2(\\mathbb R;\\mathbb C)$, using Lebesgue measure and almost-everywhere equivalence classes. On the full complex Schwartz core $\\mathcal S(\\mathbb R;\\mathbb C)\\oplus\\mathcal S(\\mathbb R;\\mathbb C)$, take the ordinary block action of Gazeau’s $D=\\begin{pmatrix}Q&-P\\\\ P&Q\\end{pmatrix}$, where $Qf=xf$ and $Pf=-if'$. Its action is\n$$\nD_0(f,h)=(xf+ih',\\,-if'+xh).\n$$\nDoes there exist a positive-definite complex Hilbert space structure on the whole vector space $V$ and a closed densely defined complex-linear operator $T$ extending this entire action such that $T$ is self-adjoint, skew-adjoint, or normal?\n\nProblem 4.3 asks about essential self-adjointness, skew-adjointness, or normality for a natural Hilbert space structure. The target asks for the closed extension described above. A self-adjoint graph closure of $D_0$ would be such an extension.",
+      "title": "Gazeau’s Problem 4.3 on Hilbert-space realizations of the oscillator block operator"
+    },
+    "zh": {
+      "contribution": "形式命题在固定的底层向量空间上允许任意完备正定的复希尔伯特结构，并要求稠密定义的闭扩张保留整个 Schwartz 空间直和上的作用。排除所有这类扩张即可同时否定原题的三个备选结论。",
+      "credit": "Jean-Pierre Gazeau 在关于双定向交错矩阵乘法的论文中提出了第四节的问题四点三。所引 Trureturing 定理给出了后续的形式化否证。",
+      "motivation": "谐振子的交错因式分解引出一个算符论问题，即其通常分块算符能否在某个希尔伯特空间结构下实现为自伴、斜自伴或正规的闭算符。",
+      "statement": "设 $V=L^2(\\mathbb R;\\mathbb C)\\oplus L^2(\\mathbb R;\\mathbb C)$，其中 $L^2$ 按勒贝格测度定义，元素是几乎处处相等的等价类。在整个复 Schwartz 核心 $\\mathcal S(\\mathbb R;\\mathbb C)\\oplus\\mathcal S(\\mathbb R;\\mathbb C)$ 上，取 Gazeau 的分块算符 $D=\\begin{pmatrix}Q&-P\\\\ P&Q\\end{pmatrix}$ 的通常作用，其中 $Qf=xf$、$Pf=-if'$。\n$$\nD_0(f,h)=(xf+ih',\\,-if'+xh).\n$$\n能否在整个向量空间 $V$ 上赋予一个正定的复希尔伯特空间结构，使这一作用有一个稠密定义的闭复线性扩张 $T$，且 $T$ 是自伴、斜自伴或正规算符？\n\n原文问题 4.3 询问在自然的希尔伯特空间结构下，算符是否本质自伴、斜自伴或正规。这里将目标表述为上述闭扩张的存在性。若 $D_0$ 的图闭包给出自伴算符，它便是这样的闭扩张。",
+      "title": "谐振子分块算符的希尔伯特空间实现（Gazeau 问题 4.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081659-CCD0-gazeau-problem-4-3-hilbert-realization",
+  "review_scope": {
+    "boundary_cases": "Graph inclusion covers zero and all pairs with either component zero. Closedness and density are checked in the transported topology, and the adjoint comparisons include domains.",
+    "correspondence": {
+      "conclusion": "The target asserts the existence of an extension that is self-adjoint, skew-adjoint, or normal. Both adjoint identities and the graph formulation of normality include equality of the respective domains and actions.",
+      "correspondence": "A positive answer to the source would yield a witness to the frozen target. Essential self-adjointness gives a self-adjoint graph closure. A skew-adjoint or normal realization gives a closed densely defined extension. The broader test makes the negative answer apply to each original alternative.",
+      "definitions": "The target specifies the two spaces of square-integrable classes, the two Schwartz components, the ordinary block action and its graph transported under a complex linear equivalence.",
+      "hypotheses": "A complete positive complex Hilbert structure is selected on the fixed vector space through a linear equivalence. The same closed densely defined operator must contain the entire transported Schwartz graph.",
+      "reviewer": "site-review-Nako0nA9HIbwo7Rc0f_K5FTWzptRFdjwqtu_H5VDDbM",
+      "scope": "The question concerns the ordinary block operator on the direct sum of function spaces. Gazeau separately asks in Problem Four point Four about a closed-operator identity for the interlaced product.",
+      "source_statement": "Section Four of Jean-Pierre Gazeau’s first preprint version defines the position and momentum operators and the block matrix. Problem Four point Three asks about essential self-adjointness, skew-adjointness, or normality on a natural Hilbert structure on the fixed direct sum."
+    },
+    "dependencies": "The target uses Mathlib for Schwartz operations, square-integrable classes and partial linear maps with their Hilbert adjoints. The subsequent proof cites the fixed Trureturing declaration.",
+    "domains": "Position and momentum initially act on each entire complex Schwartz component. The candidate extension can have a larger dense domain. Normality uses the maximal domains of both adjoint compositions.",
+    "nonvacuity": "The usual complete Hilbert metric on the fixed direct sum supplies a candidate metric, and its full Schwartz graph has nonzero input pairs. Existence of the closed extension remains the mathematical obligation.",
+    "preparer": "site-publication-e7a76c7c80ada44df72d3b71491fb0eb3c074b6c",
+    "reviewer": "site-review-Nako0nA9HIbwo7Rc0f_K5FTWzptRFdjwqtu_H5VDDbM",
+    "source_sha256": "01adec8a3e518e5caecedc750ca01ab565b10325854e716b3e32aea55895d541",
+    "target_digest": "77b4df09b41c51e917c855baeadfc6f828a32d4a58edf1eaf5e5b2bc86748e10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Pierre Gazeau"
+    ],
+    "locator": "arXiv:2609.28511v1, §4, printed and PDF p. 5, Problem 4.3. The definitions of Q, P and D and the core convention appear on the same page, with the closed-operator question introduced in Remark 4.2.",
+    "path": "README.md",
+    "prior_credit": "Jean-Pierre Gazeau posed Problem 4.3. The cited fixed TrureTuring theorem rules out a closed extension of the full Schwartz action with any of the three adjoint properties, for every positive-definite complete complex Hilbert space structure on the fixed vector space.",
+    "revision": "e7a76c7c80ada44df72d3b71491fb0eb3c074b6c",
+    "sha256": "01adec8a3e518e5caecedc750ca01ab565b10325854e716b3e32aea55895d541"
+  },
+  "source_digest": "01adec8a3e518e5caecedc750ca01ab565b10325854e716b3e32aea55895d541",
+  "sources": {
+    "README.md": {
+      "sha256": "01adec8a3e518e5caecedc750ca01ab565b10325854e716b3e32aea55895d541"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv\nimport Mathlib.Analysis.Complex.RealDeriv\nimport Mathlib.Analysis.InnerProductSpace.LinearPMap\n\nopen MeasureTheory SchwartzMap\n\nuniverse u\n\nnoncomputable abbrev GazeauL2 := MeasureTheory.Lp ℂ 2 (volume : MeasureTheory.Measure ℝ)\nabbrev GazeauSpace := GazeauL2 × GazeauL2\nabbrev GazeauCore := 𝓢(ℝ, ℂ) × 𝓢(ℝ, ℂ)\n\nnoncomputable def gazeauEmbed (c : GazeauCore) : GazeauSpace :=\n  (SchwartzMap.toLpCLM ℂ ℂ 2 volume c.1,\n   SchwartzMap.toLpCLM ℂ ℂ 2 volume c.2)\n\nnoncomputable def gazeauExpression (c : GazeauCore) : GazeauCore :=\n  (SchwartzMap.smulLeftCLM ℂ Complex.ofReal c.1 +\n     Complex.I • SchwartzMap.derivCLM ℂ ℂ c.2,\n   (-Complex.I) • SchwartzMap.derivCLM ℂ ℂ c.1 +\n     SchwartzMap.smulLeftCLM ℂ Complex.ofReal c.2)\n\nnoncomputable def gazeauSourceGraph {H : Type*} [AddCommGroup H] [Module ℂ H]\n    (e : GazeauSpace ≃ₗ[ℂ] H) : Set (H × H) :=\n  Set.range (fun c : GazeauCore => (e (gazeauEmbed c), e (gazeauEmbed (gazeauExpression c))))\n\ndef wishpool_target_prop : Prop :=\n  ∃ (H : Type u) (norm : NormedAddCommGroup H),\n    letI := norm\n    ∃ innerProduct : InnerProductSpace ℂ H,\n      letI := innerProduct\n      ∃ complete : CompleteSpace H,\n        letI := complete\n        ∃ (e : GazeauSpace ≃ₗ[ℂ] H) (T : H →ₗ.[ℂ] H),\n          gazeauSourceGraph e ⊆ (T.graph : Set (H × H)) ∧\n          Dense (T.domain : Set H) ∧ T.IsClosed ∧\n          (T.adjoint = T ∨ T.adjoint = -T ∨\n            ∀ x z : H,\n              (∃ y : H, (x, y) ∈ T.graph ∧ (y, z) ∈ T.adjoint.graph) ↔\n              (∃ y : H, (x, y) ∈ T.adjoint.graph ∧ (y, z) ∈ T.graph))\n",
+    "state": "preparing",
+    "target_digest": "77b4df09b41c51e917c855baeadfc6f828a32d4a58edf1eaf5e5b2bc86748e10"
+  },
+  "target_id": "proposition"
+}
